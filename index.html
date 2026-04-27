@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f3ef;
+  --bg2:#edeae4;
+  --s:#ffffff;
+  --sh:#f9f7f5;
+  --b:rgba(180,170,155,0.25);
+  --b2:rgba(180,170,155,0.4);
+  --cyan:#4fa8b8;
+  --green:#5aaa7e;
+  --amber:#c9943a;
+  --purple:#8b6ab5;
+  --rose:#c96a7a;
+  --sky:#4a8fb0;
+  --t:#2c2825;
+  --m:#8c7f72;
+  --d:#5a5047;
+  --accent:#7b6a9e;
+  --warm:#c49a6c;
+}
+body{background:var(--bg);color:var(--t);font-family:'Nunito',sans-serif;min-height:100vh;
+  background-image:radial-gradient(ellipse at 20% 0%, rgba(196,154,108,0.08) 0%, transparent 60%),
+                   radial-gradient(ellipse at 80% 100%, rgba(123,106,158,0.06) 0%, transparent 60%)}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+.app{max-width:680px;margin:0 auto;display:flex;flex-direction:column;min-height:100vh}
+.hdr{background:rgba(245,243,239,0.96);border-bottom:1px solid var(--b);padding:13px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);box-shadow:0 1px 16px rgba(100,80,60,0.06)}
+.hdr-logo{display:flex;align-items:center;gap:11px}
+.hdr-icon{width:33px;height:33px;border-radius:10px;background:linear-gradient(135deg,rgba(196,154,108,0.22),rgba(123,106,158,0.18));border:1px solid rgba(196,154,108,0.35);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 8px rgba(196,154,108,0.12)}
+.hdr-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:18px;line-height:1;letter-spacing:0.06em;color:var(--t)}
+.hdr-sub{font-size:8.5px;color:var(--m);letter-spacing:0.18em;margin-top:2px;text-transform:uppercase;font-weight:500}
+.hdr-score{display:flex;align-items:baseline;gap:3px}
+.score-num{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;transition:color 0.4s}
+.score-denom{font-size:11px;color:var(--m)}
+.nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--b);background:rgba(249,247,245,0.98);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{flex:0 0 auto;min-width:70px;padding:10px 12px;border:none;border-bottom:2px solid transparent;background:transparent;color:var(--m);cursor:pointer;font-size:9.5px;font-family:'Nunito',sans-serif;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all 0.2s;letter-spacing:0.06em;text-transform:uppercase}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-icon{font-size:14px}
+.content{flex:1;padding:18px 14px 44px;overflow-y:auto}
+.card{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(100,80,60,0.05),0 0 0 0.5px rgba(180,160,130,0.1)}
+.card+.card{margin-top:12px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--t);margin-bottom:16px;display:flex;align-items:center;gap:8px;letter-spacing:0.02em}
+.section-title::before{content:'◆';font-size:10px;color:var(--warm);opacity:0.7}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b)}
+.stat-row:last-child{border-bottom:none}
+.stat-label{font-size:13px;color:var(--m)}
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{padding:10px 16px;border-radius:10px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;transition:all 0.2s;border:1px solid}
+.btn-c{background:rgba(79,168,184,0.1);border-color:rgba(79,168,184,0.35);color:var(--cyan)}
+.btn-g{background:rgba(90,170,126,0.1);border-color:rgba(90,170,126,0.35);color:var(--green)}
+.btn-r{background:rgba(201,106,122,0.1);border-color:rgba(201,106,122,0.35);color:var(--rose)}
+.btn-p{background:rgba(139,106,181,0.1);border-color:rgba(139,106,181,0.35);color:var(--purple)}
+.btn-a{background:rgba(201,148,58,0.1);border-color:rgba(201,148,58,0.35);color:var(--amber)}
+.btn:hover{opacity:0.82;transform:translateY(-1px);box-shadow:0 3px 10px rgba(100,80,60,0.1)}
+.progress-bg{background:rgba(140,127,114,0.12);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;border-radius:99px;transition:width 0.6s ease}
+input,textarea,select{background:var(--bg);border:1px solid var(--b2);color:var(--t);border-radius:10px;padding:10px 13px;font-family:'Nunito',sans-serif;font-size:13px;width:100%;transition:border-color 0.2s,box-shadow 0.2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(139,106,181,0.45);box-shadow:0 0 0 3px rgba(139,106,181,0.07)}
+select option{background:#f5f3ef;color:var(--t)}
+.toggle-wrap{width:42px;height:24px;border-radius:12px;cursor:pointer;position:relative;transition:background 0.2s;flex-shrink:0;box-shadow:inset 0 1px 3px rgba(100,80,60,0.12)}
+.toggle-knob{position:absolute;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left 0.2s;box-shadow:0 1px 4px rgba(100,80,60,0.22)}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.04em}
+.numctrl{display:flex;align-items:center;gap:8px}
+.numctrl-btn{width:32px;height:32px;border-radius:8px;background:var(--bg);border:1px solid var(--b2);color:var(--d);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;font-family:inherit;flex-shrink:0;transition:all 0.15s}
+.numctrl-btn:hover{background:var(--bg2);border-color:var(--b2)}
+.numctrl-val{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;min-width:56px;text-align:center;color:var(--t)}
+.goal-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;border:1px solid var(--b);background:var(--sh);transition:all 0.2s}
+.goal-check{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--m);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;font-size:11px;color:#fff}
+.act-bar{width:4px;border-radius:2px;flex-shrink:0}
+.ring-wrap{position:relative}
+.ring-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.chip{padding:6px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid;transition:all 0.15s}
+.chip:hover{opacity:0.82;transform:translateY(-1px)}
+.chat-msg{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.65;max-width:80%;transition:all 0.2s}
+.insight-block{background:var(--sh);border:1px solid var(--b);border-radius:12px;padding:16px;margin-top:14px;font-size:13px;line-height:1.8;color:var(--t);white-space:pre-wrap}
+.streak-item{display:flex;justify-content:space-between;align-items:center;background:var(--sh);padding:10px 14px;border-radius:10px;border:1px solid var(--b)}
+.mini-card{padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mini-val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600}
+.mini-label{font-size:10px;color:var(--m);letter-spacing:0.06em;text-transform:uppercase;font-weight:600}
+
+/* Bar chart */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:140px;padding:10px 0 0}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.bar-seg{border-radius:4px 4px 0 0;width:100%;transition:height 0.6s ease;min-height:2px}
+.bar-label{font-size:10px;color:var(--m);font-weight:600}
+
+/* Radar placeholder */
+.radar-wrap{display:flex;justify-content:center;padding:10px 0}
+</style>
+</head>
+<body>
+<h2 class="sr-only" style="position:absolute;left:-9999px">LIFEOS - Daily Routine and Personal Growth Tracker Dashboard</h2>
+<div class="app" id="app">
+  <!-- Header -->
+  <div class="hdr">
+    <div class="hdr-logo">
+      <div class="hdr-icon">⬡</div>
+      <div>
+        <div class="hdr-title">LIFEOS</div>
+        <div class="hdr-sub">PERSONAL COMMAND CENTER</div>
+      </div>
+    </div>
+    <div class="hdr-score">
+      <span class="score-num" id="hdr-score">--</span>
+      <span class="score-denom">/ 100</span>
+    </div>
+  </div>
+  <!-- Nav -->
+  <div class="nav" id="nav"></div>
+  <!-- Content -->
+  <div class="content" id="content"></div>
+</div>
+
+<script>
+// ── State ─────────────────────────────────────────────────
+const S = {
+  tab: 'dashboard',
+  day: { started: false, ended: false, wakeTime: '', sleepTime: '' },
+  activities: [
+    { id: 1, name: 'Morning run', cat: 'exercise', dur: 30, time: '06:30' },
+    { id: 2, name: 'LeetCode – Binary Search', cat: 'coding', dur: 90, time: '08:30' },
+    { id: 3, name: 'System Design study', cat: 'study', dur: 60, time: '10:30' },
+  ],
+  health: { water: 1.5, steps: 3200, protein: true, fiber: false, junk: false, sleep: 7 },
+  pro: { dsa_h: 1.5, dsa_p: 3, proj_h: 1, comm_h: 0.5, interviews: 0, resume_h: 0,
+         coding: 1.5, sysdesign: 0.5, csf: 0.5, behavioral: 0 },
+  personal: { reading: 20, meditation: 10, journal: '', reflection: '' },
+  goals: [
+    { id: 1, text: 'Solve 3 DSA problems', done: true },
+    { id: 2, text: 'Drink 3L water', done: false },
+    { id: 3, text: 'Read 30 minutes', done: false },
+    { id: 4, text: 'Meditate 10 minutes', done: true },
+    { id: 5, text: 'Work on main project 2hrs', done: false },
+  ],
+  streak: { Water: 3, Coding: 12, Meditation: 2, Reading: 7 },
+  chat: [],
+  aiInsight: '',
+  newActivity: { name: '', cat: 'coding', dur: 30 },
+  newGoal: '',
+};
+
+// ── Score Engine ──────────────────────────────────────────
+function calcScores() {
+  const h = S.health, p = S.pro, per = S.personal;
+  const hScore = Math.round(
+    Math.min(h.water/3,1)*25 + Math.min(h.steps/8000,1)*25 +
+    (h.protein?15:0) + (h.fiber?10:0) + (h.junk?0:15) + Math.min(h.sleep/8,1)*10
+  );
+  const pScore = Math.round(
+    Math.min(p.dsa_h/3,1)*30 + Math.min(p.proj_h/3,1)*25 +
+    Math.min(p.dsa_p/5,1)*20 + (p.interviews>0?15:0) + Math.min(p.comm_h/1,1)*10
+  );
+  const perScore = Math.round(
+    Math.min(per.reading/30,1)*30 + Math.min(per.meditation/20,1)*25 +
+    Math.min(per.journal.length/100,1)*25 + Math.min(per.reflection.length/50,1)*20
+  );
+  const totalMins = S.activities.reduce((s,a)=>s+a.dur,0);
+  const dScore = Math.round(
+    (S.day.started?15:0) +
+    (S.goals.filter(g=>g.done).length / S.goals.length)*50 +
+    Math.min(totalMins/480,1)*35
+  );
+  const life = Math.round(hScore*0.25 + pScore*0.35 + perScore*0.2 + dScore*0.2);
+  return { life: Math.min(life,100), health: Math.min(hScore,100), pro: Math.min(pScore,100), personal: Math.min(perScore,100), discipline: Math.min(dScore,100) };
+}
+
+// ── Helpers ───────────────────────────────────────────────
+function scoreColor(v) { return v>=80?'var(--green)':v>=60?'var(--amber)':'var(--rose)'; }
+
+function ring(score, size, color) {
+  const r = (size-10)/2, circ = 2*Math.PI*r;
+  const dash = Math.min(score,100)/100 * circ;
+  return `<svg width="${size}" height="${size}" style="transform:rotate(-90deg)">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(140,127,114,0.14)" stroke-width="7"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="7"
+      stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-linecap="round"
+      style="filter:drop-shadow(0 0 5px ${color}55)"/>
+  </svg>`;
+}
+
+function scoreRingCard(label, score, color) {
+  return `<div class="card" style="display:flex;align-items:center;gap:14px;padding:14px">
+    <div class="ring-wrap" style="width:54px;height:54px">
+      ${ring(score,54,color)}
+      <div class="ring-inner">
+        <span class="mono" style="font-size:13px;color:${color}">${score}</span>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--m);letter-spacing:0.05em;text-transform:uppercase">${label}</div>
+      <div class="mono" style="font-size:20px;color:var(--t)">${score}<span style="font-size:11px;color:var(--m)">/100</span></div>
+    </div>
+  </div>`;
+}
+
+function progressBar(val, max, color, h=6) {
+  const pct = Math.min(Math.round(val/max*100),100);
+  return `<div class="progress-bg" style="height:${h}px"><div class="progress-fill" style="width:${pct}%;height:100%;background:${color}"></div></div>`;
+}
+
+function toggle(key, objKey, val, label, hint='', invColor='var(--green)') {
+  const on = objKey ? S[key][objKey] : S[key];
+  return `<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 13px;background:var(--sh);border-radius:10px;margin-bottom:10px;border:1px solid var(--b)">
+    <div>
+      <div style="font-size:13px;font-weight:500">${label}</div>
+      ${hint?`<div style="font-size:11px;color:var(--m);margin-top:2px">${hint}</div>`:''}
+    </div>
+    <div class="toggle-wrap" style="background:${on?invColor:'rgba(140,127,114,0.22)'}"
+      onclick="${objKey?`S.${key}.${objKey}=!S.${key}.${objKey}`:`S.${key}=!S.${key}`};render()">
+      <div class="toggle-knob" style="left:${on?'21px':'3px'}"></div>
+    </div>
+  </div>`;
+}
+
+function numCtrl(stateExpr, val, step, unit, color, min=0, max=999) {
+  return `<div class="numctrl">
+    <button class="numctrl-btn" onclick="${stateExpr}=Math.max(${min},Math.round((${stateExpr}-${step})*100)/100);render()">−</button>
+    <div class="numctrl-val" style="color:${color}">${val}${unit}</div>
+    <button class="numctrl-btn" style="border-color:${color}40;color:${color}" onclick="${stateExpr}=Math.min(${max},Math.round((${stateExpr}+${step})*100)/100);render()">+</button>
+  </div>`;
+}
+
+function catColor(c) {
+  return {coding:'var(--amber)',study:'var(--cyan)',exercise:'var(--green)',break:'var(--m)',meal:'#fb923c',meeting:'var(--purple)'}[c]||'var(--d)';
+}
+
+const CATS = ['coding','study','exercise','break','meal','meeting'];
+
+// ── Tabs ──────────────────────────────────────────────────
+const TABS = [
+  {id:'dashboard',icon:'⌂',label:'Home'},
+  {id:'timeline',icon:'⏱',label:'Timeline'},
+  {id:'health',icon:'♥',label:'Health'},
+  {id:'professional',icon:'⚡',label:'Growth'},
+  {id:'personal',icon:'✦',label:'Mind'},
+  {id:'insights',icon:'◈',label:'AI Coach'},
+  {id:'analytics',icon:'▦',label:'Analytics'},
+];
+
+// ── Views ─────────────────────────────────────────────────
+function viewDashboard(sc) {
+  const today = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const doneGoals = S.goals.filter(g=>g.done).length;
+  const lifeColor = scoreColor(sc.life);
+
+  const quickStats = [
+    {label:'Water',val:S.health.water+'L',color:'var(--sky)',target:3,curr:S.health.water},
+    {label:'DSA Probs',val:S.pro.dsa_p,color:'var(--amber)',target:5,curr:S.pro.dsa_p},
+    {label:'Reading',val:S.personal.reading+'m',color:'var(--purple)',target:30,curr:S.personal.reading},
+  ];
+
+  return `
+  <div style="padding:4px 0 10px">
+    <div style="font-size:12px;color:var(--m)">${today}</div>
+    <h1 style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;line-height:1.2;margin-top:2px">Your Life Dashboard</h1>
+  </div>
+
+  <!-- Life Score Hero -->
+  <div class="card" style="background:linear-gradient(135deg,rgba(196,154,108,0.08),rgba(123,106,158,0.07));border-color:rgba(196,154,108,0.28)">
+    <div style="display:flex;align-items:center;gap:22px">
+      <div class="ring-wrap" style="width:110px;height:110px;flex-shrink:0">
+        ${ring(sc.life,110,lifeColor)}
+        <div class="ring-inner"><span class="mono" style="font-size:26px;color:${lifeColor}">${sc.life}</span></div>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:10px;color:var(--m);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Life Score Today</div>
+        <div style="font-size:38px;font-weight:800;font-family:'Syne',sans-serif;line-height:1;color:var(--t)">${sc.life}<span style="font-size:18px;color:var(--m)">/100</span></div>
+        <div style="margin-top:8px;font-size:13px;color:${lifeColor};font-weight:600">
+          ${sc.life>=80?'🔥 Excellent Day!':sc.life>=60?'⚡ Good Progress':sc.life>=40?'📈 Keep Going!':'🌱 Room to Grow'}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-scores -->
+  <div class="grid2" style="margin-top:14px">
+    ${scoreRingCard('Health',sc.health,'var(--green)')}
+    ${scoreRingCard('Professional',sc.pro,'var(--amber)')}
+    ${scoreRingCard('Personal',sc.personal,'var(--purple)')}
+    ${scoreRingCard('Discipline',sc.discipline,'var(--cyan)')}
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="grid3" style="margin-top:14px">
+    ${quickStats.map(q=>`<div class="card mini-card" style="padding:14px">
+      <div class="mini-val" style="color:${q.color}">${q.val}</div>
+      <div class="mini-label">${q.label}</div>
+      <div style="width:100%;margin-top:4px">${progressBar(q.curr,q.target,q.color,3)}</div>
+    </div>`).join('')}
+  </div>
+
+  <!-- Streaks -->
+  <div class="card" style="margin-top:14px">
+    <div class="section-title" style="font-size:16px">🔥 Active Streaks</div>
+    <div class="grid2" style="gap:10px">
+      ${Object.entries(S.streak).map(([k,v])=>`
+        <div class="streak-item">
+          <span style="font-size:13px;color:var(--d)">${k}</span>
+          <span class="mono" style="color:var(--amber);font-size:15px">${v} 🔥</span>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- Goals -->
+  <div class="card" style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="section-title" style="margin-bottom:0;font-size:16px">🎯 Today's Goals</div>
+      <span style="font-size:12px;color:var(--m)">${doneGoals}/${S.goals.length} done</span>
+    </div>
+    ${S.goals.map(g=>`
+      <div class="goal-item" style="margin-bottom:8px;background:${g.done?'rgba(90,170,126,0.08)':'var(--sh)'};border-color:${g.done?'rgba(52,211,153,0.35)':'var(--b)'}"
+        onclick="S.goals.find(x=>x.id===${g.id}).done=!S.goals.find(x=>x.id===${g.id}).done;render()">
+        <div class="goal-check" style="background:${g.done?'var(--green)':'transparent'};border-color:${g.done?'var(--green)':'var(--m)'}">${g.done?'✓':''}</div>
+        <span style="font-size:13px;color:${g.done?'var(--m)':'var(--t)'};text-decoration:${g.done?'line-through':'none'}">${g.text}</span>
+      </div>`).join('')}
+    <div style="width:100%;margin-top:10px">${progressBar(doneGoals,S.goals.length,'var(--green)',6)}</div>
+  </div>`;
+}
+
+function viewTimeline() {
+  const productive = S.activities.filter(a=>['coding','study','meeting'].includes(a.cat)).reduce((s,a)=>s+a.dur,0);
+  const total = S.activities.reduce((s,a)=>s+a.dur,0);
+
+  return `
+  <div class="section-title">⏱ Daily Timeline</div>
+
+  <!-- Day Control -->
+  <div class="card">
+    <div class="grid2" style="gap:10px;margin-bottom:14px">
+      <div>
+        <label style="font-size:11px;color:var(--m);display:block;margin-bottom:6px">Wake Time</label>
+        <input type="time" value="${S.day.wakeTime}" style="width:100%;font-family:'JetBrains Mono',monospace"
+          onchange="S.day.wakeTime=this.value">
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--m);display:block;margin-bottom:6px">Sleep Time</label>
+        <input type="time" value="${S.day.sleepTime}" style="width:100%;font-family:'JetBrains Mono',monospace"
+          onchange="S.day.sleepTime=this.value">
+      </div>
+    </div>
+    <div class="grid2" style="gap:10px">
+      <button class="btn ${S.day.started?'btn-g':'btn-c'}" style="width:100%"
+        onclick="S.day.started=true;if(!S.day.wakeTime){const n=new Date();S.day.wakeTime=n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0');}render()">
+        ${S.day.started?'✓ Day Started':'▶ Start Day'}
+      </button>
+      <button class="btn ${S.day.ended?'btn-r':''}" style="width:100%;background:rgba(255,255,255,0.04);border-color:var(--b);color:var(--m)"
+        onclick="S.day.ended=true;render()">
+        ${S.day.ended?'■ Day Ended':'■ End Day'}
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid2" style="margin-top:14px">
+    <div class="card" style="text-align:center;padding:16px">
+      <div class="mono" style="font-size:26px;color:var(--green)">${(productive/60).toFixed(1)}h</div>
+      <div style="font-size:11px;color:var(--m);margin-top:4px">Productive Time</div>
+    </div>
+    <div class="card" style="text-align:center;padding:16px">
+      <div class="mono" style="font-size:26px;color:var(--m)">${((total-productive)/60).toFixed(1)}h</div>
+      <div style="font-size:11px;color:var(--m);margin-top:4px">Rest / Breaks</div>
+    </div>
+  </div>
+
+  <!-- Add Activity -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:12px">📋 Log Activity</div>
+    <input id="act-name" placeholder="Activity name (e.g. LeetCode Hard problem)" style="width:100%;margin-bottom:10px"
+      value="${S.newActivity.name}" oninput="S.newActivity.name=this.value">
+    <div class="grid2" style="gap:10px;margin-bottom:10px">
+      <select onchange="S.newActivity.cat=this.value">
+        ${CATS.map(c=>`<option value="${c}" ${S.newActivity.cat===c?'selected':''}>${c.charAt(0).toUpperCase()+c.slice(1)}</option>`).join('')}
+      </select>
+      <select onchange="S.newActivity.dur=parseInt(this.value)">
+        ${[15,30,45,60,90,120].map(d=>`<option value="${d}" ${S.newActivity.dur===d?'selected':''}>${d} min</option>`).join('')}
+      </select>
+    </div>
+    <button class="btn btn-c" style="width:100%" onclick="
+      if(S.newActivity.name.trim()){
+        const n=new Date();
+        S.activities.push({id:Date.now(),name:S.newActivity.name,cat:S.newActivity.cat,dur:S.newActivity.dur,time:n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0')});
+        S.newActivity={name:'',cat:'coding',dur:30};
+        render();
+      }">+ Add Activity</button>
+  </div>
+
+  <!-- Timeline -->
+  ${S.activities.length>0?`<div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:14px">Today's Activities</div>
+    ${[...S.activities].reverse().map(a=>`
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:10px;background:${catColor(a.cat)}0d;border:1px solid ${catColor(a.cat)}28;margin-bottom:8px">
+        <div class="act-bar" style="height:38px;background:${catColor(a.cat)}"></div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:500">${a.name}</div>
+          <div style="font-size:11px;color:var(--m);margin-top:2px">${a.cat} · ${a.time} · ${a.dur}m</div>
+        </div>
+        <button style="background:transparent;border:none;color:var(--m);cursor:pointer;font-size:17px;padding:4px"
+          onclick="S.activities=S.activities.filter(x=>x.id!==${a.id});render()">×</button>
+      </div>`).join('')}
+  </div>`:''}`;
+}
+
+function viewHealth() {
+  const h = S.health;
+  return `
+  <div class="section-title" style="color:var(--green)">♥ Health Tracker</div>
+
+  <!-- Water -->
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:16px">💧 Water Intake</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      ${numCtrl('S.health.water',h.water,0.25,'L','var(--sky)',0,15)}
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--m)">Target: 3L</div>
+        <div style="font-size:13px;font-weight:600;margin-top:4px;color:${h.water>=3?'var(--green)':'var(--amber)'}">${h.water>=3?'✓ Goal met!':`${(3-h.water).toFixed(2)}L to go`}</div>
+      </div>
+    </div>
+    ${progressBar(h.water,3,'var(--sky)',8)}
+    <div style="display:flex;gap:8px;margin-top:12px">
+      ${[0.25,0.5,1].map(v=>`<button class="btn" style="flex:1;background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);color:var(--sky);padding:8px;font-size:12px"
+        onclick="S.health.water=Math.min(15,Math.round((S.health.water+${v})*100)/100);render()">+${v}L</button>`).join('')}
+    </div>
+  </div>
+
+  <!-- Steps -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:16px">👟 Step Count</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      ${numCtrl('S.health.steps',h.steps,500,'','var(--green)',0,25000)}
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--m)">Target: 8,000</div>
+        <div style="font-size:13px;font-weight:600;margin-top:4px;color:${h.steps>=8000?'var(--green)':'var(--amber)'}">${h.steps>=8000?'✓ Goal met!':((8000-h.steps).toLocaleString())+' left'}</div>
+      </div>
+    </div>
+    ${progressBar(h.steps,8000,'var(--green)',8)}
+    <div style="display:flex;gap:8px;margin-top:12px">
+      ${[1000,2000,5000].map(v=>`<button class="btn" style="flex:1;background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.3);color:var(--green);padding:8px;font-size:12px"
+        onclick="S.health.steps=Math.min(25000,S.health.steps+${v});render()">+${v>=1000?(v/1000)+'k':v}</button>`).join('')}
+    </div>
+  </div>
+
+  <!-- Sleep -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:16px">🌙 Sleep Duration</div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      ${numCtrl('S.health.sleep',h.sleep,0.5,'h','var(--purple)',0,14)}
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--m)">Optimal: 7–9h</div>
+        <div style="font-size:13px;font-weight:600;margin-top:4px;color:${h.sleep>=7&&h.sleep<=9?'var(--green)':h.sleep<6?'var(--rose)':'var(--amber)'}">
+          ${h.sleep<6?'😴 Need more':h.sleep<7?'⚠ Slightly low':h.sleep<=9?'✓ Optimal':'⚠ Too much?'}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nutrition -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:14px">🥗 Nutrition Tracking</div>
+    ${toggle('health','protein',h.protein,'Adequate Protein','Meat, eggs, legumes, dairy')}
+    ${toggle('health','fiber',h.fiber,'Fiber Intake','Fruits, vegetables, whole grains')}
+    ${toggle('health','junk',h.junk,'Ate Junk Food','Processed, fried, or sugary foods','var(--rose)')}
+  </div>`;
+}
+
+function viewProfessional() {
+  const p = S.pro;
+  const totalHours = (p.dsa_h+p.proj_h+p.comm_h+p.resume_h).toFixed(1);
+  const readiness = Math.min(Math.round((p.dsa_p*3+p.interviews*15+p.comm_h*5)/1.5),100);
+
+  return `
+  <div class="section-title" style="color:var(--amber)">⚡ Professional Growth</div>
+
+  <!-- DSA -->
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:16px">💻 DSA Practice</div>
+    <div class="grid2" style="gap:20px">
+      <div>
+        <div style="font-size:11px;color:var(--m);margin-bottom:10px;letter-spacing:0.05em">Hours Practiced</div>
+        ${numCtrl('S.pro.dsa_h',p.dsa_h,0.5,'h','var(--amber)',0,12)}
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--m);margin-bottom:10px;letter-spacing:0.05em">Problems Solved</div>
+        ${numCtrl('S.pro.dsa_p',p.dsa_p,1,'','var(--green)',0,50)}
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects & Soft Skills -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:16px">🛠 Project & Soft Skills</div>
+    <div class="grid2" style="gap:20px;margin-bottom:16px">
+      <div>
+        <div style="font-size:11px;color:var(--m);margin-bottom:10px">Project Hours</div>
+        ${numCtrl('S.pro.proj_h',p.proj_h,0.5,'h','var(--cyan)',0,12)}
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--m);margin-bottom:10px">Comm. Practice</div>
+        ${numCtrl('S.pro.comm_h',p.comm_h,0.5,'h','var(--purple)',0,6)}
+      </div>
+    </div>
+    <div class="grid2" style="gap:20px">
+      <div>
+        <div style="font-size:11px;color:var(--m);margin-bottom:10px">Mock Interviews</div>
+        ${numCtrl('S.pro.interviews',p.interviews,1,'','var(--rose)',0,10)}
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--m);margin-bottom:10px">Resume Work</div>
+        ${numCtrl('S.pro.resume_h',p.resume_h,0.5,'h','var(--amber)',0,6)}
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Tracker -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:16px">📊 Category Hours</div>
+    ${[
+      {key:'coding',label:'Coding / DSA',color:'var(--amber)',max:5},
+      {key:'sysdesign',label:'System Design',color:'var(--cyan)',max:3},
+      {key:'csf',label:'CS Fundamentals',color:'var(--green)',max:3},
+      {key:'behavioral',label:'Behavioral / HR',color:'var(--purple)',max:2},
+    ].map(cat=>`
+      <div style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span style="font-size:12px;color:var(--d)">${cat.label}</span>
+          <span class="mono" style="font-size:12px;color:${cat.color}">${S.pro[cat.key]}h / ${cat.max}h</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="flex:1">${progressBar(S.pro[cat.key],cat.max,cat.color,6)}</div>
+          <div style="display:flex;gap:4px">
+            <button class="numctrl-btn" style="width:26px;height:26px;font-size:14px"
+              onclick="S.pro['${cat.key}']=Math.max(0,Math.round((S.pro['${cat.key}']-0.5)*100)/100);render()">−</button>
+            <button class="numctrl-btn" style="width:26px;height:26px;font-size:14px;color:${cat.color}"
+              onclick="S.pro['${cat.key}']=Math.min(${cat.max},Math.round((S.pro['${cat.key}']+0.5)*100)/100);render()">+</button>
+          </div>
+        </div>
+      </div>`).join('')}
+  </div>
+
+  <!-- Summary -->
+  <div class="card" style="margin-top:14px;background:rgba(201,148,58,0.05);border-color:rgba(201,148,58,0.22)">
+    <div style="font-size:10px;color:var(--m);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">📋 Daily Pro Summary</div>
+    <div class="stat-row"><span class="stat-label">Total Study Hours</span><span class="stat-val" style="color:var(--amber)">${totalHours}h</span></div>
+    <div class="stat-row"><span class="stat-label">DSA Problems</span><span class="stat-val" style="color:var(--green)">${p.dsa_p}</span></div>
+    <div class="stat-row"><span class="stat-label">Mock Interviews</span><span class="stat-val" style="color:var(--rose)">${p.interviews}</span></div>
+    <div class="stat-row"><span class="stat-label">Interview Readiness</span><span class="stat-val" style="color:var(--cyan)">${readiness}%</span></div>
+    <div style="margin-top:10px">${progressBar(readiness,100,'var(--cyan)',8)}</div>
+  </div>`;
+}
+
+function viewPersonal() {
+  const per = S.personal;
+  return `
+  <div class="section-title" style="color:var(--purple)">✦ Personal Growth</div>
+
+  <!-- Reading -->
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:16px">📚 Reading</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      ${numCtrl('S.personal.reading',per.reading,5,' min','var(--purple)',0,300)}
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--m)">Target: 30 min</div>
+        ${per.reading>=30?`<div style="font-size:12px;color:var(--green);font-weight:600;margin-top:4px">✓ Goal met!</div>`:''}
+      </div>
+    </div>
+    ${progressBar(per.reading,30,'var(--purple)',6)}
+  </div>
+
+  <!-- Meditation -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:16px">🧘 Meditation</div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      ${numCtrl('S.personal.meditation',per.meditation,5,' min','#a78bfa',0,90)}
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--m)">Target: 10 min</div>
+        ${per.meditation>=10?`<div style="font-size:12px;color:var(--green);font-weight:600;margin-top:4px">✓ Done!</div>`:''}
+      </div>
+    </div>
+  </div>
+
+  <!-- Journal -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:12px">📓 Daily Journal</div>
+    <textarea rows="4" placeholder="Write your thoughts, experiences, and observations for today..."
+      style="resize:vertical;line-height:1.6;width:100%"
+      oninput="S.personal.journal=this.value">${per.journal}</textarea>
+    <div style="font-size:11px;color:var(--m);margin-top:6px;text-align:right">${per.journal.length} chars</div>
+  </div>
+
+  <!-- Reflection -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:4px">💡 Today's Learnings</div>
+    <div style="font-size:12px;color:var(--purple);margin-bottom:12px;font-style:italic">"What did I learn today?"</div>
+    <textarea rows="3" placeholder="Key insights or skills you picked up today..."
+      style="resize:vertical;line-height:1.6;width:100%"
+      oninput="S.personal.reflection=this.value">${per.reflection}</textarea>
+  </div>
+
+  <!-- Goals -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:14px">🎯 Goals</div>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <input id="new-goal-input" placeholder="Add a new goal..." value="${S.newGoal}"
+        oninput="S.newGoal=this.value" style="flex:1"
+        onkeydown="if(event.key==='Enter'&&S.newGoal.trim()){S.goals.push({id:Date.now(),text:S.newGoal,done:false});S.newGoal='';render()}">
+      <button class="btn btn-p" style="padding:10px 16px;font-size:18px;font-weight:700"
+        onclick="if(S.newGoal.trim()){S.goals.push({id:Date.now(),text:S.newGoal,done:false});S.newGoal='';render()}">+</button>
+    </div>
+    ${S.goals.map(g=>`
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div class="goal-item" style="flex:1;background:${g.done?'rgba(90,170,126,0.08)':'var(--sh)'};border-color:${g.done?'rgba(52,211,153,0.3)':'var(--b)'}"
+          onclick="S.goals.find(x=>x.id===${g.id}).done=!S.goals.find(x=>x.id===${g.id}).done;render()">
+          <div class="goal-check" style="background:${g.done?'var(--green)':'transparent'};border-color:${g.done?'var(--green)':'var(--m)'}">${g.done?'✓':''}</div>
+          <span style="font-size:13px;color:${g.done?'var(--m)':'var(--t)'};text-decoration:${g.done?'line-through':'none'}">${g.text}</span>
+        </div>
+        <button style="background:transparent;border:none;color:var(--m);cursor:pointer;font-size:17px;padding:4px;flex-shrink:0"
+          onclick="S.goals=S.goals.filter(x=>x.id!==${g.id});render()">×</button>
+      </div>`).join('')}
+  </div>`;
+}
+
+function viewInsights() {
+  const sc = calcScores();
+  return `
+  <div class="section-title" style="color:var(--cyan)">◈ AI Life Coach</div>
+
+  <div class="card" style="background:linear-gradient(135deg,rgba(196,154,108,0.07),rgba(123,106,158,0.07));border-color:rgba(139,106,181,0.22);text-align:center;padding:24px 18px">
+    <div style="font-size:36px;margin-bottom:10px">🤖</div>
+    <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:6px">Get Your Daily AI Analysis</div>
+    <div style="font-size:12px;color:var(--m);margin-bottom:18px">Powered by Claude · Insights tailored to your daily data</div>
+    <button class="btn btn-c" id="gen-insight-btn" style="padding:12px 28px;font-size:14px;font-family:'Syne',sans-serif;font-weight:700"
+      onclick="generateInsight(${sc.life},${sc.health},${sc.pro},${sc.personal},${sc.discipline})">
+      ✦ Generate My Insights
+    </button>
+  </div>
+
+  <div id="insight-output"></div>
+
+  <!-- Quick Score Summary -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:12px;color:var(--m);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.08em">Current Day Stats</div>
+    <div class="stat-row"><span class="stat-label">Life Score</span><span class="stat-val" style="color:${scoreColor(sc.life)}">${sc.life}/100</span></div>
+    <div class="stat-row"><span class="stat-label">Health</span><span class="stat-val" style="color:var(--green)">${sc.health}/100</span></div>
+    <div class="stat-row"><span class="stat-label">Professional</span><span class="stat-val" style="color:var(--amber)">${sc.pro}/100</span></div>
+    <div class="stat-row"><span class="stat-label">Personal Growth</span><span class="stat-val" style="color:var(--purple)">${sc.personal}/100</span></div>
+    <div class="stat-row"><span class="stat-label">DSA Problems Today</span><span class="stat-val" style="color:var(--cyan)">${S.pro.dsa_p}</span></div>
+    <div class="stat-row"><span class="stat-label">Water Intake</span><span class="stat-val" style="color:var(--sky)">${S.health.water}L</span></div>
+  </div>
+
+  <!-- Chat with Coach -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:14px">💬 Ask Your Coach</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+      ${['How can I improve my DSA score?','Rate my sleep habits','Best System Design resources?','Am I on track for IT interviews?'].map(q=>
+        `<button class="chip" style="background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.3);color:var(--purple)"
+          onclick="document.getElementById('chat-input').value='${q}';S.chatInput='${q}'">${q}</button>`).join('')}
+    </div>
+    <div id="chat-history" style="max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px"></div>
+    <div style="display:flex;gap:8px">
+      <input id="chat-input" placeholder="Ask anything about your growth..." style="flex:1"
+        onkeydown="if(event.key==='Enter')sendChat(${sc.life},${sc.health},${sc.pro})">
+      <button class="btn btn-c" style="padding:10px 16px;font-size:18px;font-weight:700"
+        onclick="sendChat(${sc.life},${sc.health},${sc.pro})">↑</button>
+    </div>
+  </div>`;
+}
+
+function viewAnalytics() {
+  const sc = calcScores();
+  const weekData = [
+    {d:'Mon',score:72,h:65,p:78,g:80},
+    {d:'Tue',score:85,h:80,p:88,g:82},
+    {d:'Wed',score:68,h:70,p:65,g:72},
+    {d:'Thu',score:90,h:88,p:92,g:88},
+    {d:'Fri',score:75,h:72,p:78,g:76},
+    {d:'Sat',score:82,h:85,p:80,g:84},
+    {d:'Today',score:sc.life,h:sc.health,p:sc.pro,g:sc.personal},
+  ];
+  const maxW = Math.max(...weekData.map(x=>x.score),1);
+
+  const habits = [
+    {l:'Water (3L)',done:S.health.water>=3,c:'var(--sky)'},
+    {l:'Steps (8k)',done:S.health.steps>=8000,c:'var(--green)'},
+    {l:'Protein',done:S.health.protein,c:'var(--amber)'},
+    {l:'Fiber',done:S.health.fiber,c:'var(--green)'},
+    {l:'No Junk',done:!S.health.junk,c:'var(--rose)'},
+    {l:'DSA Practice',done:S.pro.dsa_p>0,c:'var(--amber)'},
+    {l:'Reading (30m)',done:S.personal.reading>=30,c:'var(--purple)'},
+    {l:'Meditation',done:S.personal.meditation>=10,c:'#a78bfa'},
+  ];
+
+  // Simple SVG radar chart
+  const radarData = [
+    {label:'Health',val:sc.health},
+    {label:'Coding',val:sc.pro},
+    {label:'Personal',val:sc.personal},
+    {label:'Discipline',val:sc.discipline},
+    {label:'Sleep',val:Math.round(Math.min(S.health.sleep/9,1)*100)},
+    {label:'Activity',val:Math.min(Math.round(S.activities.reduce((s,a)=>s+a.dur,0)/480*100),100)},
+  ];
+  const n = radarData.length;
+  const cx=130,cy=130,r=90;
+  const pts = radarData.map((d,i)=>{
+    const angle = (i/n)*2*Math.PI - Math.PI/2;
+    const v = d.val/100;
+    return {
+      x:cx+r*Math.cos(angle)*v,
+      y:cy+r*Math.sin(angle)*v,
+      lx:cx+(r+22)*Math.cos(angle),
+      ly:cy+(r+22)*Math.sin(angle),
+      gx:cx+r*Math.cos(angle),
+      gy:cy+r*Math.sin(angle),
+      label:d.label,val:d.val
+    };
+  });
+  const polygon = pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const gridPolygon = (frac)=>radarData.map((_,i)=>{
+    const angle=(i/n)*2*Math.PI-Math.PI/2;
+    return `${(cx+r*Math.cos(angle)*frac).toFixed(1)},${(cy+r*Math.sin(angle)*frac).toFixed(1)}`;
+  }).join(' ');
+
+  return `
+  <div class="section-title" style="color:var(--cyan)">▦ Analytics</div>
+
+  <!-- Weekly Score Bar Chart -->
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:16px">📈 Weekly Life Score</div>
+    <div class="bar-chart">
+      ${weekData.map(d=>`
+        <div class="bar-col">
+          <div style="font-size:10px;color:var(--m);margin-bottom:4px;font-family:'JetBrains Mono',monospace">${d.score>0?d.score:''}</div>
+          <div class="bar-seg" style="height:${d.score>0?(d.score/maxW*110).toFixed(0):2}px;background:${d.d==='Today'?'var(--accent)':'rgba(139,106,181,0.28)'}"></div>
+          <div class="bar-label">${d.d}</div>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- Category Bars -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:4px">📊 Weekly Category Performance</div>
+    <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+      ${[{c:'var(--green)',l:'Health'},{c:'var(--amber)',l:'Pro'},{c:'var(--purple)',l:'Personal'}].map(x=>
+        `<div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:2px;background:${x.c}"></div><span style="font-size:11px;color:var(--m)">${x.l}</span></div>`).join('')}
+    </div>
+    <div style="display:flex;gap:6px;align-items:flex-end;height:120px">
+      ${weekData.map(d=>`
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0;justify-content:flex-end;height:100%">
+          <div style="width:100%;display:flex;gap:2px;align-items:flex-end;height:100%">
+            <div style="flex:1;background:var(--green);border-radius:3px 3px 0 0;height:${d.h>0?(d.h/100*100).toFixed(0):1}px;min-height:2px;opacity:0.85"></div>
+            <div style="flex:1;background:var(--amber);border-radius:3px 3px 0 0;height:${d.p>0?(d.p/100*100).toFixed(0):1}px;min-height:2px;opacity:0.85"></div>
+            <div style="flex:1;background:var(--purple);border-radius:3px 3px 0 0;height:${d.g>0?(d.g/100*100).toFixed(0):1}px;min-height:2px;opacity:0.85"></div>
+          </div>
+          <div style="font-size:10px;color:var(--m);margin-top:5px">${d.d}</div>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- Radar -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:14px">🕸 Life Balance Radar</div>
+    <div style="display:flex;justify-content:center">
+      <svg width="260" height="260" viewBox="0 0 260 260" role="img" aria-label="Radar chart showing life balance across Health, Coding, Personal, Discipline, Sleep, and Activity">
+        ${[0.25,0.5,0.75,1].map(f=>`<polygon points="${gridPolygon(f)}" fill="none" stroke="rgba(140,127,114,0.15)" stroke-width="1"/>`).join('')}
+        ${radarData.map((_,i)=>{
+          const angle=(i/n)*2*Math.PI-Math.PI/2;
+          return `<line x1="${cx}" y1="${cy}" x2="${(cx+r*Math.cos(angle)).toFixed(1)}" y2="${(cy+r*Math.sin(angle)).toFixed(1)}" stroke="rgba(140,127,114,0.15)" stroke-width="1"/>`;
+        }).join('')}
+        <polygon points="${polygon}" fill="rgba(139,106,181,0.12)" stroke="var(--accent)" stroke-width="2"/>
+        ${pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--accent)"/>`).join('')}
+        ${pts.map(p=>`<text x="${p.lx.toFixed(1)}" y="${p.ly.toFixed(1)}" fill="var(--m)" font-size="10" text-anchor="middle" dominant-baseline="middle" font-family="Nunito,sans-serif" font-weight="600">${p.label}</text>`).join('')}
+      </svg>
+    </div>
+  </div>
+
+  <!-- Habit Tracker -->
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:600;color:var(--d);margin-bottom:14px">✅ Today's Habit Completion</div>
+    <div class="grid2" style="gap:10px">
+      ${habits.map(h=>`
+        <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:9px;background:${h.done?h.c+'14':'var(--sh)'};border:1px solid ${h.done?h.c+'32':'var(--b)'}">
+          <span style="font-size:14px;color:${h.done?h.c:'var(--m)'}">${h.done?'✓':'○'}</span>
+          <span style="font-size:12px;color:${h.done?h.c:'var(--m)'}">${h.l}</span>
+        </div>`).join('')}
+    </div>
+    <div style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span style="font-size:12px;color:var(--m)">Overall Habit Score</span>
+        <span class="mono" style="font-size:12px;color:var(--cyan)">${habits.filter(h=>h.done).length}/${habits.length}</span>
+      </div>
+      ${progressBar(habits.filter(h=>h.done).length,habits.length,'var(--cyan)',8)}
+    </div>
+  </div>`;
+}
+
+// ── AI Integration ────────────────────────────────────────
+async function generateInsight(life,health,pro,personal,discipline) {
+  const btn = document.getElementById('gen-insight-btn');
+  const out = document.getElementById('insight-output');
+  if(!btn||!out) return;
+  btn.textContent='⟳ Analyzing your day...';
+  btn.disabled=true;
+  out.innerHTML='<div class="insight-block" style="border-color:rgba(139,106,181,0.2)"><span style="color:var(--m)">Generating personalized insights...</span></div>';
+
+  const prompt = `You are LifeOS AI Coach — a sharp, expert personal development coach for aspiring IT professionals.
+
+DAILY DATA:
+📊 Scores: Life=${life}/100 | Health=${health}/100 | Professional=${pro}/100 | Personal=${personal}/100 | Discipline=${discipline}/100
+💧 Health: Water=${S.health.water}L (target 3L) | Steps=${S.health.steps} (target 8000) | Sleep=${S.health.sleep}h | Protein=${S.health.protein?'Yes':'No'} | Fiber=${S.health.fiber?'Yes':'No'} | Junk=${S.health.junk?'⚠Yes':'None'}
+💻 Professional: DSA=${S.pro.dsa_h}h/${S.pro.dsa_p} problems | Projects=${S.pro.proj_h}h | Communication=${S.pro.comm_h}h | Interviews=${S.pro.interviews}
+🌱 Personal: Reading=${S.personal.reading}min | Meditation=${S.personal.meditation}min | Journal=${S.personal.journal.length>0?'Written':'Not written'}
+✅ Goals: ${S.goals.filter(g=>g.done).length}/${S.goals.length} completed | Activities: ${S.activities.length} logged
+
+Provide a coaching report in this format (use actual numbers from data):
+
+**🌟 Today's Performance**
+[2-3 sharp sentences with specific numbers. Balance praise and honest critique.]
+
+**📈 Top 3 Improvements for Tomorrow**
+1. [Specific action with exact target number]
+2. [Specific action with exact target number]
+3. [Specific action with exact target number]
+
+**💡 Pattern Insight**
+[One sharp observation about their trajectory for IT career success.]
+
+**🎯 Tomorrow's Priority**
+[Single most important focus for cracking IT interviews, and exactly why.]`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const data = await res.json();
+    const text = data.content[0].text;
+    out.innerHTML=`<div class="insight-block" style="border-color:rgba(139,106,181,0.18)"><div style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:10px;letter-spacing:0.06em">◆ YOUR DAILY COACHING REPORT</div>${text.replace(/\n/g,'<br>')}</div>`;
+  } catch(e) {
+    out.innerHTML=`<div class="insight-block"><span style="color:var(--rose)">⚠ Connection error. Please try again.</span></div>`;
+  }
+  btn.textContent='✦ Regenerate Insights';
+  btn.disabled=false;
+}
+
+const chatMessages = [];
+async function sendChat(life,health,pro) {
+  const input = document.getElementById('chat-input');
+  const history = document.getElementById('chat-history');
+  if(!input||!history||!input.value.trim()) return;
+  const q = input.value.trim();
+  input.value='';
+
+  chatMessages.push({role:'user',text:q});
+  renderChatHistory(history);
+
+  const loadId = Date.now();
+  const loadEl = document.createElement('div');
+  loadEl.id='load-'+loadId;
+  loadEl.className='chat-msg';
+  loadEl.style.cssText='background:var(--sh);border:1px solid var(--b);color:var(--m);max-width:80%';
+  loadEl.textContent='⟳ Coach is thinking...';
+  history.appendChild(loadEl);
+  history.scrollTop=history.scrollHeight;
+
+  const ctx = `You are LifeOS AI Coach. Context: Life Score ${life}/100, Health ${health}/100, Professional ${pro}/100, ${S.pro.dsa_p} DSA problems today, ${S.health.water}L water, ${S.health.sleep}h sleep. Be direct, specific, actionable, max 150 words.`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,messages:[{role:'user',content:ctx+'\n\nUser: '+q}]})
+    });
+    const data = await res.json();
+    chatMessages.push({role:'ai',text:data.content[0].text});
+  } catch {
+    chatMessages.push({role:'ai',text:'⚠ Error — please try again.'});
+  }
+  loadEl.remove();
+  renderChatHistory(history);
+}
+
+function renderChatHistory(history) {
+  history.innerHTML = chatMessages.slice(-10).map(m=>`
+    <div class="chat-msg" style="background:${m.role==='user'?'rgba(139,106,181,0.1)':'var(--sh)'};border:1px solid ${m.role==='user'?'rgba(139,106,181,0.28)':'var(--b)'};color:${m.role==='user'?'var(--accent)':'var(--t)'};${m.role==='user'?'align-self:flex-end;margin-left:20%':'margin-right:20%'}">
+      ${m.text.replace(/\n/g,'<br>')}
+    </div>`).join('');
+  history.scrollTop = history.scrollHeight;
+}
+
+// ── Render Engine ─────────────────────────────────────────
+function render() {
+  const sc = calcScores();
+
+  // Update header score
+  const hdr = document.getElementById('hdr-score');
+  if(hdr){
+    hdr.textContent = sc.life;
+    hdr.style.color = scoreColor(sc.life);
+  }
+
+  // Render nav
+  const nav = document.getElementById('nav');
+  if(nav) nav.innerHTML = TABS.map(t=>`
+    <button class="nav-btn ${S.tab===t.id?'active':''}" onclick="S.tab='${t.id}';render()">
+      <span class="nav-icon">${t.icon}</span>${t.label}
+    </button>`).join('');
+
+  // Render content
+  const content = document.getElementById('content');
+  if(!content) return;
+
+  let html='';
+  if(S.tab==='dashboard') html=viewDashboard(sc);
+  else if(S.tab==='timeline') html=viewTimeline();
+  else if(S.tab==='health') html=viewHealth();
+  else if(S.tab==='professional') html=viewProfessional();
+  else if(S.tab==='personal') html=viewPersonal();
+  else if(S.tab==='insights') html=viewInsights();
+  else if(S.tab==='analytics') html=viewAnalytics();
+
+  content.innerHTML = html;
+
+  // Restore chat history if on insights
+  if(S.tab==='insights') {
+    const history = document.getElementById('chat-history');
+    if(history && chatMessages.length>0) renderChatHistory(history);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
